@@ -143,7 +143,3 @@ Melhorias planejadas para as próximas versões:
 Desenvolvedor de software, com foco em Java/Spring Boot e C#/.NET.
 
 Projeto criado como parte do meu portfólio técnico.
-
----
-
-<p align="center">Feito com 💛 e 🐾</p>
