@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Finalize sua compra na Poké Pet.">
+  <title>Checkout | Poké Pet</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">🐾 Poké<span>Pet</span></a>
+      <nav class="nav nav--simple">
+        <a href="index.html#produtos">← Continuar comprando</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+
+      <!-- Carrinho vazio -->
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-state__icon">🛒</div>
+        <h1>Seu carrinho está vazio</h1>
+        <p>Adicione alguns produtos para continuar.</p>
+        <a href="index.html#produtos" class="btn btn--primary">Ver produtos</a>
+      </div>
+
+      <!-- Pedido concluído -->
+      <div class="empty-state" id="successState" hidden>
+        <div class="empty-state__icon">🎉</div>
+        <h1>Pedido realizado!</h1>
+        <p>Número do pedido: <strong id="orderNumber"></strong></p>
+        <p id="successText"></p>
+        <a href="index.html" class="btn btn--primary">Voltar para a loja</a>
+      </div>
+
+      <!-- Conteúdo do checkout -->
+      <div class="checkout" id="checkoutContent">
+        <h1 class="checkout__title">Finalizar compra</h1>
+
+        <div class="checkout__grid">
+          <form class="checkout__form" id="checkoutForm" novalidate>
+
+            <!-- 1. Dados pessoais -->
+            <fieldset class="checkout-block">
+              <legend>1. Seus dados</legend>
+              <div class="row">
+                <div class="form__group">
+                  <label for="name">Nome completo</label>
+                  <input type="text" id="name" name="name" autocomplete="name">
+                  <small class="form__error" data-error-for="name"></small>
+                </div>
+                <div class="form__group">
+                  <label for="email">E-mail</label>
+                  <input type="email" id="email" name="email" autocomplete="email">
+                  <small class="form__error" data-error-for="email"></small>
+                </div>
+              </div>
+              <div class="form__group">
+                <label for="phone">Telefone (com DDD)</label>
+                <input type="tel" id="phone" name="phone" placeholder="(21) 99999-9999" autocomplete="tel">
+                <small class="form__error" data-error-for="phone"></small>
+              </div>
+            </fieldset>
+
+            <!-- 2. Entrega -->
+            <fieldset class="checkout-block">
+              <legend>2. Endereço de entrega</legend>
+              <div class="row row--cep">
+                <div class="form__group">
+                  <label for="cep">CEP</label>
+                  <input type="text" id="cep" name="cep" placeholder="00000-000" inputmode="numeric" autocomplete="postal-code">
+                  <small class="form__error" data-error-for="cep"></small>
+                </div>
+              </div>
+              <div class="row row--street">
+                <div class="form__group">
+                  <label for="street">Rua / Avenida</label>
+                  <input type="text" id="street" name="street" autocomplete="address-line1">
+                  <small class="form__error" data-error-for="street"></small>
+                </div>
+                <div class="form__group">
+                  <label for="number">Número</label>
+                  <input type="text" id="number" name="number" autocomplete="address-line2">
+                  <small class="form__error" data-error-for="number"></small>
+                </div>
+              </div>
+              <div class="form__group">
+                <label for="complement">Complemento (opcional)</label>
+                <input type="text" id="complement" name="complement">
+              </div>
+              <div class="row">
+                <div class="form__group">
+                  <label for="neighborhood">Bairro</label>
+                  <input type="text" id="neighborhood" name="neighborhood">
+                  <small class="form__error" data-error-for="neighborhood"></small>
+                </div>
+                <div class="form__group">
+                  <label for="city">Cidade</label>
+                  <input type="text" id="city" name="city" autocomplete="address-level2">
+                  <small class="form__error" data-error-for="city"></small>
+                </div>
+                <div class="form__group form__group--uf">
+                  <label for="state">UF</label>
+                  <input type="text" id="state" name="state" maxlength="2" placeholder="RJ">
+                  <small class="form__error" data-error-for="state"></small>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 3. Pagamento -->
+            <fieldset class="checkout-block">
+              <legend>3. Forma de pagamento</legend>
+
+              <div class="payment-options">
+                <label class="radio-option">
+                  <input type="radio" name="payment" value="pix" checked>
+                  <span>💠 Pix</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="payment" value="cartao">
+                  <span>💳 Cartão de crédito</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="payment" value="boleto">
+                  <span>📄 Boleto</span>
+                </label>
+              </div>
+
+              <div class="card-fields" id="cardFields" hidden>
+                <div class="form__group">
+                  <label for="cardName">Nome impresso no cartão</label>
+                  <input type="text" id="cardName" name="cardName">
+                  <small class="form__error" data-error-for="cardName"></small>
+                </div>
+                <div class="form__group">
+                  <label for="cardNumber">Número do cartão</label>
+                  <input type="text" id="cardNumber" name="cardNumber" inputmode="numeric" placeholder="0000 0000 0000 0000">
+                  <small class="form__error" data-error-for="cardNumber"></small>
+                </div>
+                <div class="row">
+                  <div class="form__group">
+                    <label for="cardExp">Validade</label>
+                    <input type="text" id="cardExp" name="cardExp" placeholder="MM/AA" inputmode="numeric">
+                    <small class="form__error" data-error-for="cardExp"></small>
+                  </div>
+                  <div class="form__group">
+                    <label for="cardCvv">CVV</label>
+                    <input type="text" id="cardCvv" name="cardCvv" inputmode="numeric" maxlength="4">
+                    <small class="form__error" data-error-for="cardCvv"></small>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn--primary btn--block btn--lg">Confirmar pedido</button>
+            <p class="checkout__note">🔒 Ambiente de demonstração: nenhum pagamento real é processado.</p>
+          </form>
+
+          <!-- Resumo -->
+          <aside class="summary card" aria-labelledby="summaryTitle">
+            <h2 id="summaryTitle">Resumo do pedido</h2>
+            <ul class="summary__items" id="summaryItems"></ul>
+
+            <dl class="summary__totals">
+              <div><dt>Subtotal</dt><dd id="subtotal">R$ 0,00</dd></div>
+              <div><dt>Frete</dt><dd id="shipping">R$ 0,00</dd></div>
+              <div class="summary__total"><dt>Total</dt><dd id="total">R$ 0,00</dd></div>
+            </dl>
+            <p class="summary__hint" id="shippingHint"></p>
+          </aside>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>🐾 <strong>Poké Pet</strong> &copy; <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>
