@@ -1,10 +1,6 @@
-# 🐾 Poké Pet - Site de Pet Shop
+ 🐾 Poké Pet - Site de Pet Shop
 
 Site institucional e de vendas para um pet shop fictício chamado **Poké Pet**, desenvolvido com **HTML5, CSS3 e JavaScript puro** (sem frameworks ou bibliotecas externas).
-
-O layout e a estrutura de seções foram inspirados em pet shops de referência, como o [Lupi Pet](https://www.lupipet.com.br/). Todo o conteúdo, textos, imagens (emojis) e nomes são **originais** e de uso didático/demonstrativo.
-
----
 
 ## 📋 Sumário
 
